@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: block;
+            padding: 20px;
+            align-items: initial;
+        }
+        .page-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-logo {
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .table-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .users-table th {
+            background: rgba(99,102,241,0.15);
+            color: #818cf8;
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .users-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+        .users-table tr:last-child td {
+            border-bottom: none;
+        }
+        .users-table tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(to bottom right, #818cf8, #c084fc);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 10px;
+        }
+        .user-cell {
+            display: flex;
+            align-items: center;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            width: auto;
+            margin: 0 4px;
+        }
+        .btn-edit {
+            background: rgba(99,102,241,0.15);
+            color: #818cf8;
+        }
+        .btn-edit:hover {
+            background: rgba(99,102,241,0.3);
+        }
+        .btn-delete {
+            background: rgba(239,68,68,0.15);
+            color: #ef4444;
+        }
+        .btn-delete:hover {
+            background: rgba(239,68,68,0.3);
+        }
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #1e293b;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 36px;
+            width: 90%;
+            max-width: 440px;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal h3 {
+            font-size: 1.3rem;
+            margin-bottom: 24px;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .loading-text {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(16,185,129,0.15);
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <nav class="nav">
+            <span class="nav-logo">⚡ MongoApp</span>
+            <div style="display:flex; gap:12px; align-items:center;">
+                <a href="dashboard.html" style="color: var(--text-muted); text-decoration:none; font-size:0.9rem;">← Dashboard</a>
+                <button id="logoutBtn" style="padding: 8px 20px; background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); border-radius: 10px; cursor: pointer; font-size: 0.9rem;">Logout</button>
+            </div>
+        </nav>
+
+        <div class="section-header">
+            <h2 class="section-title">👥 User Management</h2>
+            <div id="alert" class="alert" style="display:none; margin-bottom:0; width:auto; padding: 8px 16px;"></div>
+        </div>
+
+        <div class="table-card">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr><td colspan="5" class="loading-text">Loading users...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <h3>✏️ Edit User</h3>
+            <input type="hidden" id="editUserId">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="editName" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="editEmail" placeholder="Email">
+            </div>
+            <div class="form-group">
+                <label>New Password (leave blank to keep)</label>
+                <input type="password" id="editPassword" placeholder="New password">
+            </div>
+            <div class="modal-footer">
+                <button id="saveEditBtn" class="btn" style="margin-top:0;">Save Changes</button>
+                <button id="cancelEditBtn" class="btn" style="margin-top:0; background:#334155;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/users.js"></script>
+</body>
+</html>

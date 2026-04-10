@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoApp - User Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        .container { max-width: 600px; text-align: center; }
+        .card { padding: 60px 40px; }
+        .logo { font-size: 3rem; margin-bottom: 16px; }
+        h1 { font-size: 2.5rem; margin-bottom: 12px; }
+        .subtitle { margin-bottom: 40px; font-size: 1rem; }
+        .btn-group { display: flex; gap: 16px; justify-content: center; }
+        .btn-outline {
+            padding: 14px 32px;
+            border: 1px solid rgba(99,102,241,0.4);
+            background: transparent;
+            color: #818cf8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            background: rgba(99,102,241,0.1);
+        }
+        .btn-primary {
+            padding: 14px 32px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99,102,241,0.3);
+        }
+        .tech-stack {
+            margin-top: 40px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .tech-badge {
+            padding: 6px 14px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">⚡</div>
+            <h1>MongoApp</h1>
+            <p class="subtitle">A full-stack authentication system powered by<br>Node.js, Express & MongoDB.</p>
+
+            <div class="btn-group">
+                <a href="signup.html" class="btn-primary">Get Started →</a>
+                <a href="login.html" class="btn-outline">Log In</a>
+            </div>
+
+            <div class="tech-stack">
+                <span class="tech-badge">🟢 Node.js</span>
+                <span class="tech-badge">🚂 Express.js</span>
+                <span class="tech-badge">🍃 MongoDB</span>
+                <span class="tech-badge">🔒 bcryptjs</span>
+                <span class="tech-badge">🎫 Sessions</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Auto-redirect if already logged in
+        fetch('/api/auth/me').then(r => r.json()).then(data => {
+            if (data.success) window.location.href = 'dashboard.html';
+        }).catch(() => {});
+    </script>
+</body>
+</html>
